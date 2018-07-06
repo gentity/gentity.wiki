@@ -63,7 +63,7 @@ For a database model like this ...
 
 ![Address Book Model](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/demo-addressbook-2.png )
 
-...Gentity generates two entity classes. The Entry now looks like this: 
+...Gentity generates two entity classes. The `Entry` now looks like this: 
 
 ```java
 @Entity
@@ -87,6 +87,26 @@ public class Entry implements Serializable
     // Note the list of phone number entities
     @OneToMany(mappedBy = "entry")
     protected List<PhoneNumber> phoneNumber = new ArrayList();
+    
+    // ... accessors and builder not shown here
+}
+```
+
+...while the new `PhoneNumber` entity is generated like so:
+
+```java
+@Entity
+@Table(name = "PHONE_NUMBER")
+public class PhoneNumber implements Serializable
+{
+
+    @Column(name = "PHONE_NUMBER")
+    protected Integer phoneNumber;
+    @Column(name = "KIND", length = 8, nullable = false)
+    protected String kind;
+    @ManyToOne
+    @JoinColumn(name = "ENTRY_ID", nullable = false)
+    protected Entry entry;
     
     // ... accessors and builder not shown here
 }
