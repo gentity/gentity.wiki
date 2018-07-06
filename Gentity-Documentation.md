@@ -4,7 +4,7 @@ Welcome to Gentity, a code generator that produces JPA entity classes from [DbSc
 
 Gentity completely removes the need to write database entity classes. For the most common cases, a database model holds the information required to create database entities directly from a table structure, so all you'll need is to store your database model file in your project, and configure the gentity Maven plugin to run in your build.
 
-# Simple Examples
+# Simple Addressbook
 
 For an address book using a single table for storing all the fields of an `Entry`, mapping a table is straight-formward. Each column simply becomes a mapped field of the entity, and the primary key is mapped as `@Id` mapped field. Gentity also generates property accessor methods and a builder for each entity class.
 
@@ -53,4 +53,41 @@ String name = e.getFirstName("John");
 e.setFirstName("Jane");
 ```
 
-Let's consider a more complex address book with entries holding lists of phone numbers, with a table for entries, and one for phone numbers. The phone number table has a foreign key to the entry table, linking each phone number to the entry it belongs to. For this setup, the mapping is also very simple and straight-forward: Again, for each table, we generate an entity class (`Entry` and `PhoneNumber`). Because the database model defines a foreign key, we can use this definition to derive a ManyToOne relationship from `PhoneNumber` to `Entry`.
+# Address book with multiple phone numbers
+
+Let's consider a more complex address book with entries holding lists of phone numbers, with a table for entries, and one for phone numbers. The phone number table has a foreign key to the entry table, linking each phone number to the entry it belongs to. 
+
+For this setup, the mapping is also very simple and straight-forward: Again, for each table, we generate an entity class (`Entry` and `PhoneNumber`). Because the database model defines a foreign key, we can use this definition to derive a ManyToOne relationship from `PhoneNumber` to `Entry`.
+
+For a database model like this ...
+
+![Address Book Model](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/demo-addressbook-2.png )
+
+...Gentity generates two entity classes. The Entry now looks like this: 
+
+```java
+@Entity
+@Table(name = "ENTRY")
+public class Entry implements Serializable
+{
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ID")
+    protected Integer id;
+    @Column(name = "FIRST_NAME", length = 100, nullable = false)
+    protected String firstName;
+    @Column(name = "LAST_NAME", length = 100)
+    protected String lastName;
+    @Column(name = "STREET", length = 100)
+    protected String street;
+    @Column(name = "CITY", length = 50)
+    protected String city;
+
+    // Note the list of phone number entities
+    @OneToMany(mappedBy = "entry")
+    protected List<PhoneNumber> phoneNumber = new ArrayList();
+    
+    // ... accessors and builder not shown here
+}
+```
