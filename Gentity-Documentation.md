@@ -104,6 +104,8 @@ public class PhoneNumber implements Serializable
     protected Integer phoneNumber;
     @Column(name = "KIND", length = 8, nullable = false)
     protected String kind;
+
+    // ... many-to-on relation refering to the parent entry
     @ManyToOne
     @JoinColumn(name = "ENTRY_ID", nullable = false)
     protected Entry entry;
