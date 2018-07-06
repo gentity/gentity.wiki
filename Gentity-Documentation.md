@@ -4,4 +4,6 @@ Welcome to Gentity, a code generator that produces JPA entity classes from [DbSc
 
 Gentity completely removes the need to write database entity classes. For the most common cases, a database model holds the information required to create database entities directly from a table structure. For an address book using a single table for storing all the fields of an `Entry`, it is trivial to generate an entity - it is all boilerplate code. Each column simply becomes a mapped field of the entity, and the primary key is mapped as `@Id` mapped field. Gentity also generates property accessor methods and a builder for each entity class.
 
+![Simple Address Book Model](https://github.com/gentity/gentity/documentation/images/demo-addressbook-1.png )
+
 Let's consider a more complex address book with entries holding lists of phone numbers, with a table for entries, and one for phone numbers. The phone number table has a foreign key to the entry table, linking each phone number to the entry it belongs to. For this setup, the mapping is also very simple and straight-forward: Again, for each table, we generate an entity class (`Entry` and `PhoneNumber`). Because the database model defines a foreign key, we can use this definition to derive a ManyToOne relationship from `PhoneNumber` to `Entry`.
