@@ -30,9 +30,10 @@ When gentity parses the database modeller file and after that the generator conf
 
 Tables that do not fall into any of these three groups are in error, which causes the generation process to fail.
 
-## Rules for Defaults
 
-Without configuration, gentity will classify tables using the following algorithm:
+## Table classification algorithm
+
+Table declarations in the mapping configuration file will map a table directly to one of the table groups mentioned above. The algorithm below is designed to provide sensible defaults for tables that are not covered in a declaration.
 
 ```
 FOR (t IN tables) {
@@ -57,3 +58,10 @@ FOR (t IN tables) {
 }
 ```
 
+After the classification, the resulting table configuration is validated. The following pseudo-code describes the validation algorithm:
+
+```
+FOR (t IN join tables AND collection tables) {
+   VALIDATE THAT all foreign keys refer to tables that are classified as entity table
+}
+```
