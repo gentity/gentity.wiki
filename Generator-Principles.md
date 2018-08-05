@@ -35,22 +35,25 @@ Tables that do not fall into any of these three groups are in error, which cause
 Without configuration, gentity will classify tables using the following algorithm:
 
 ```
-
-for t in all tables
-   if (t has declaration in mapping configuration file)
+FOR (t IN tables) {
+   IF (t has declaration in mapping configuration file) {
       classify according to declaration
-   else if (t has primary key)
+   } ELSE IF (t has primary key) {
       classify as entity table
-   else if (t has foreign keys)
-      if(t has exactly two foreign keys AND all columns of t are covered by these foreign keys)
+   } ELSE IF (t has foreign keys) {
+      IF(t has exactly two foreign keys 
+         AND all columns of t are covered by these foreign keys) {
          classify as join table with:
          -  first foreign key represents owning entity side
          -  second foreign key represents non-owning side
-      else
+      } ELSE {
          classify as collection table with
          -  first foreign key is reference to parent entity
-   else
-      report table as non-classifiable (user will need to declare in mapping config file what to do with it)
-
+      }
+   } ELSE {
+      report table as non-classifiable 
+      (user must declare what to do with it in mapping config file)
+   }
+}
 ```
 
