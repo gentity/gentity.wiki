@@ -12,7 +12,7 @@ Database modeller files are centered around designing database schemata. To achi
 To fill the gap, gentity utilizes its own generator configuration files. They allow fine grained control over how gentity translates tables into JPA entity classes, entity relations and embeddables. However, generator configuration files are _optional_: They can either be omitted completely, or only cover a subset of the tables present in the database modeller file. The aim is that users define their database schema in the database modeller, and only specify generation options in the generator configuration file that differ from the default.
 
 
-# Generator Data Model Generation
+# Data Model Generation
 
 This section describes the rules that apply, if nothing is defined in the generator configuration file for a particular database structure. They mainly guide how tables, foreign keys, etc. are translated into JPA entity classes. These rules can be overridden by declarations in the generator configuration files.
 
@@ -30,9 +30,11 @@ When gentity parses the database modeller file and after that the generator conf
 
 Tables that do not fall into any of these three groups are in error, which causes the generation process to fail.
 
+
+
 ## Table Classification Patterns
 
-Tables are default-classified by examining the database schema model's structures, like tables, columns, and foreign keys, and recognizing patterns.
+Tables are default-classified by examining the database schema model's structures, like tables, columns, and foreign keys. Patterns trigger code generation for entity classes, fields and relations. While ordinary column mappings are rather straight forward, one might want read the section on [Entity Relationships](#entity-relationships) before proceeding.
 
 ### Entity Table
 
@@ -75,11 +77,11 @@ The image below shows entity tables for persons and cards, where each person can
 ![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/join-table.png)
 
 
-## Relations
+## Entity Relationships
 
-This section defines the rules that gentity follows to generate mappings for entity relations. For more detail on the subject, see the JPA 2.2 spec, section 2.9 (Entity Relationships).
+This section gives a brief overview over entity relations and how they are important for gentity's code generation process. For more detail on the subject, see the JPA 2.2 spec, section 2.9 (Entity Relationships).
 
-Like tables, JPA entities can have relations to another. But while table relations are always bidirectional and have clear roles (child table and parent table), things are not as simple in JPA entity relations.
+Like tables, JPA entities can have relations to one another. But while table relations are always bidirectional and have clear roles (child table and parent table), things are not as simple in JPA entity relations.
 
 Two entities, each backed by a database table, can either have a direct relation (`@ManyToOne`/`@OneToMany`, `@OneToOne`) via a foreign key column, or an indirect relation via a join table (`@ManyToMany`).
 
