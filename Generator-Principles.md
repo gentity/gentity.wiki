@@ -35,7 +35,7 @@ Tables that do not fall into any of these three groups are in error, which cause
 Tables are default-classified by examining the database schema model's structures, like tables, columns, and foreign keys, and recognizing patterns.
 
 ### Entity Table
-![entity table pattern](../../documentation/images-master.svg)
+![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/images-master.svg)
 
 ## Table Classification Algorithm
 
