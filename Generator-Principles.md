@@ -75,17 +75,13 @@ The image below shows entity tables for persons and cards, where each person can
 ![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/join-table.png)
 
 
-## Table Classification Algorithm
-
-Table declarations in the mapping configuration file will map a table directly to one of the table groups mentioned above. The algorithm below is designed to provide sensible defaults for tables that are not covered in a declaration.
-
 ## Relations
 
 This section defines the rules that gentity follows to generate mappings for entity relations. For more detail on the subject, see the JPA 2.2 spec, section 2.9 (Entity Relationships).
 
 Like tables, JPA entities can have relations to another. But while table relations are always bidirectional and have clear roles (child table and parent table), things are not as simple in JPA entity relations.
 
-Two entities, each backed by a database table, can either have a direct relation (`@ManyToOne`/`@OneToMany`, `@OneToOne`), or an indirect relation via a join table (`@ManyToMany`). The decision if a relation is direct or indirect, has already been made in the table classification step, because indirect relations always require a join table. Therefore, all join tables represent a `@ManyToMany` JPA relation. To decide the kind of a direct relation, further rules are required.
+Two entities, each backed by a database table, can either have a direct relation (`@ManyToOne`/`@OneToMany`, `@OneToOne`) via a foreign key column, or an indirect relation via a join table (`@ManyToMany`).
 
 JPA entity relations are defined to have an _owning side_ and a _inverse side_ (also called _non-owning side_). Gentity will ways generate code for the owning side in the respective entity class (a field refering to the non-owning side's entity). If the relation is bidirectional, gentity will also generate a field for the inverse side.
 
