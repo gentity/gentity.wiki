@@ -35,7 +35,45 @@ Tables that do not fall into any of these three groups are in error, which cause
 Tables are default-classified by examining the database schema model's structures, like tables, columns, and foreign keys, and recognizing patterns.
 
 ### Entity Table
-![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/images-master.svg)
+
+Tables with a primary key column are mapped as JPA `@Entity` classes. The illustration below shows the outline of such a table. Ordinary columns are mapped as fields; foreign key columns are mapped as relations to other entities (see below).
+
+![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/entity-table.png)
+
+
+### Collection Table
+
+Tables _without a primary key_ that have a _single foreign key_ referring to an entity table are mapped as collection tables. The resulting mapping adds a collection-valued `@ElementCollection` field to the entity, and an `@Embeddable` class holding the collection table's ordinary columns.
+
+In the example below, `person` is mapped as entity, and `phonenumber` is mapped as embeddable. The arrow indicates the foreign key relation between the two tables, which is required for this kind of mapping.
+
+![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/collection-table.png)
+
+
+### Entity table relations mapped as one-to-many
+
+When an entity table contains a foreign keys that refers to another entity tables's primary key column(s), both mapped entities are connected via a `@OneToMany`/`@ManyToOne` relationship. The foreign key must be _non-unique_.  The entity table which is the child table (the one with the foreign key column) is mapped as the _owning side_ of the relationship.
+
+The example below shows a company that has mutliple employees (persons).
+
+![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/one-to-many.png)
+
+### Entity table relations mapped as one-to-one
+
+Entity tables that match the other critera for a one-to-many relationship (see above) but have a `UNIQUE` contstraint on the child table's foreign key are mapped as `@OneToOne`. Like in the one-to-many relationship, the child entity table is mapped as the owning side.
+
+In the example below, each person can only have one desk.
+
+![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/one-to-one.png)
+
+### Entity table relations mapped as many-to-many (join tables)
+
+A table _only consisting of foreign key columns with exactly two foreign keys_, where _each key refers to an entity table_ is mapped as join table. Join tables bind entities together that form a `@ManyToMany` relationship.
+
+The image below shows entity tables for persons and cards, where each person can drive multiple cars, and each car can be used by multiple persons (classic many-to-many). The `person_car` table is the `@JoinTable`. Out of the two foreign keys, the one with the leftmost foreign key column is mapped as the owning side of the relation.
+
+![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/join-table.png)
+
 
 ## Table Classification Algorithm
 
