@@ -36,7 +36,7 @@ Tables are default-classified by examining the database schema model's structure
 
 ### Entity Table
 
-Tables with a primary key column are mapped as JPA `@Entity` classes. The illustration below shows the outline of such a table. Ordinary columns are mapped as fields; foreign key columns are mapped as relations to other entities (see below).
+Tables with a primary key column are mapped as JPA `@Entity` classes. The illustration below shows the outline of such a table. Primary key column(s) are mapped as `@Id` fields, ordinary columns are mapped as regular fields and foreign key columns are mapped as relations to other entities (see below).
 
 ![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/entity-table.png)
 
@@ -78,37 +78,6 @@ The image below shows entity tables for persons and cards, where each person can
 ## Table Classification Algorithm
 
 Table declarations in the mapping configuration file will map a table directly to one of the table groups mentioned above. The algorithm below is designed to provide sensible defaults for tables that are not covered in a declaration.
-
-```
-FOR (t IN tables) {
-   IF (t has declaration in mapping configuration file) {
-      classify according to declaration
-   } ELSE IF (t has primary key) {
-      classify as entity table
-   } ELSE IF (t has foreign keys) {
-      IF(t has exactly two foreign keys 
-         AND all columns of t are covered by these foreign keys) {
-         classify as join table with:
-         -  first foreign key represents owning entity side
-         -  second foreign key represents non-owning side
-      } ELSE {
-         classify as collection table with
-         -  first foreign key is reference to parent entity
-      }
-   } ELSE {
-      report table as non-classifiable 
-      (user must declare what to do with it in mapping config file)
-   }
-}
-```
-
-After the classification, the resulting table configuration is validated. The following pseudo-code describes the validation algorithm:
-
-```
-FOR (t IN join tables AND collection tables) {
-   VALIDATE THAT all foreign keys refer to tables that are classified as entity table
-}
-```
 
 ## Relations
 
