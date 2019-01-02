@@ -57,13 +57,13 @@ e.setFirstName("Jane");
 
 Let's consider a more complex address book with entries holding lists of phone numbers, with a table for entries, and one for phone numbers. The phone number table has a foreign key to the entry table, linking each phone number to the entry it belongs to. 
 
-For this setup, the mapping is also very simple and straight-forward: Again, for each table, we generate an entity class (`Entry` and `PhoneNumber`). Because the database model defines a foreign key, we can use this definition to derive a ManyToOne relationship from `PhoneNumber` to `Entry`.
+For this setup, the mapping is also very simple and straight-forward: Again, for each table, gentity generates a class (`Entry` and `PhoneNumber`). However, because the `PHONE_NUMBER` table does not have a primary key, but instead a single foreign key pointing to a table mapped to an entity class (`ENTRY`), gentity interprets it as a collection table.
 
-For a database model like this ...
+So for a database model like this ...
 
 ![Address Book Model](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/demo-addressbook-2.png )
 
-...Gentity generates two entity classes. The `Entry` now looks like this: 
+...Gentity generates an entity class and an embeddable class. The `Entry` now looks like this: 
 
 ```java
 @Entity
@@ -85,14 +85,16 @@ public class Entry implements Serializable
     protected String city;
 
     // Note the list of phone number entities
-    @OneToMany(mappedBy = "entry")
+    @ElementCollection
+    @CollectionTable(name = "PHONE_NUMBER", joinColumns = {
+        @JoinColumn(name = "ENTRY_ID", referencedColumnName = "ID")
+    })
     protected List<PhoneNumber> phoneNumber = new ArrayList();
-    
     // ... accessors and builder not shown here
 }
 ```
 
-...while the new `PhoneNumber` entity is generated like so:
+...while the new `PhoneNumber` embeddable is generated like so:
 
 ```java
 @Entity
@@ -100,15 +102,14 @@ public class Entry implements Serializable
 public class PhoneNumber implements Serializable
 {
 
+@Embeddable
+public class PhoneNumber implements Serializable
+{
+
     @Column(name = "PHONE_NUMBER")
     protected Integer phoneNumber;
     @Column(name = "KIND", length = 8, nullable = false)
     protected String kind;
-
-    // ... many-to-on relation refering to the parent entry
-    @ManyToOne
-    @JoinColumn(name = "ENTRY_ID", nullable = false)
-    protected Entry entry;
     
     // ... accessors and builder not shown here
 }
