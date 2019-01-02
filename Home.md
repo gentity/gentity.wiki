@@ -84,7 +84,7 @@ public class Entry implements Serializable
     @Column(name = "CITY", length = 50)
     protected String city;
 
-    // Note the list of phone number entities
+    // Note the list of phone numbers
     @ElementCollection
     @CollectionTable(name = "PHONE_NUMBER", joinColumns = {
         @JoinColumn(name = "ENTRY_ID", referencedColumnName = "ID")
