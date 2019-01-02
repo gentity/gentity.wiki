@@ -97,11 +97,6 @@ public class Entry implements Serializable
 ...while the new `PhoneNumber` embeddable is generated like so:
 
 ```java
-@Entity
-@Table(name = "PHONE_NUMBER")
-public class PhoneNumber implements Serializable
-{
-
 @Embeddable
 public class PhoneNumber implements Serializable
 {
