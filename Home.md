@@ -10,7 +10,7 @@ For an address book using a single table for storing all the fields of an `Entry
 
 For a database model like this ...
 
-![Simple Address Book Model](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/demo-addressbook-1.png )
+![Simple Address Book Model](https://github.com/gentity/gentity/wiki/images/demo-addressbook-1.png )
 
 ...Gentity generates this entity class: 
 
@@ -61,7 +61,7 @@ For this setup, the mapping is also very simple and straight-forward: Again, for
 
 So for a database model like this ...
 
-![Address Book Model](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/demo-addressbook-2.png )
+![Address Book Model](https://github.com/gentity/gentity/wiki/images/demo-addressbook-2.png )
 
 ...Gentity generates an entity class and an embeddable class. The `Entry` now looks like this: 
 
