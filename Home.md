@@ -4,6 +4,29 @@ Welcome to Gentity, a code generator that produces JPA entity classes from [DbSc
 
 Gentity completely removes the need to write database entity classes. For the most common cases, a database model holds the information required to create database entities directly from a table structure, so all you'll need is to store your database model file in your project, and configure the gentity Maven plugin to run in your build.
 
+# Workflow
+
+Die idea: Everything follows the database model, both the actual database table schema as well as the JPA entity classes that map to that schema. So in essence, the neat diagrams you draw in data modelling tools like DbSchema not only determine how your database looks like, but also the JPA entities that your code uses to access the database. 
+
+Modelling tools offer multiple ways of getting your model to your database (create actual tables, columns, etc), it is not handled by Gentity. The most common are:
+ - Create SQL DDL scripts (CREATE/ALTER TABLE and friends)
+ - Apply the model directly to the database
+
+We recommend the former, because you can build these these scripts into your sever application to automate database upgrades using tools like [Flyway](https://flywaydb.org/).
+
+However, to create entity classes with Gentity, you don't need a database. This allows you to generate JPA entity classes at build time, where databases are typically unavailable. We recommend that you integrate gentity into your build process to generate the JPA entities, and to never check them into version control (but your database model should be kept in version control). This way, your entities are always up to date with your database model.
+
+To generate entities, Gentity relies on two sources:
+ - The database model (currently DbSchema *.dbs files)
+ - A gentity file (optional)
+
+The former forms the central source of truth for gentity when building the JPA entities. In most cases, the database model is sufficient for gentity to determine what to do. For instance, tables with a primary key are mapped as entities, tables without them become element collections or join tables.
+ 
+However, sometimes database models don't contain enough information to generate a mapping. For instance, if you model persons, teachers and studends, you'll want there mapped in an entity class hierarchy (both teachers and students inherit from person). One way to model this in a database is to use three separate tables with foreign keys relations. However, foreign key relations are also used for modelling element collections, so without more information, gentity cannot tell which one is desired. For these cases, the gentity file is used to override the default and specify what gentity is supposed to do (like specifying an inheritance hierarchy).
+
+Before we go into too much detail, let's look at some examples to see how gentity actually generates code.
+
+
 # Simple Addressbook
 
 For an address book using a single table for storing all the fields of an `Entry`, mapping a table is straight-formward. Each column simply becomes a mapped field of the entity, and the primary key is mapped as `@Id` mapped field. Gentity also generates property accessor methods and a builder for each entity class.
