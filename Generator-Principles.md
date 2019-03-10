@@ -51,6 +51,9 @@ In the example below, `person` is mapped as entity, and `phonenumber` is mapped 
 
 ![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/collection-table.png)
 
+#### Customized Mapping in Gentity File
+
+
 
 ### Entity table relations mapped as one-to-many
 
@@ -75,6 +78,25 @@ A table _only consisting of foreign key columns with exactly two foreign keys_, 
 The image below shows entity tables for persons and cards, where each person can drive multiple cars, and each car can be used by multiple persons (classic many-to-many). The `person_car` table is the `@JoinTable`. Out of the two foreign keys, the one with the leftmost foreign key column is mapped as the owning side of the relation.
 
 ![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/join-table.png)
+
+### Primary Keys
+
+* general
+* composite (see test0g)
+* generated 
+  - identity column/autoincrement
+  - sequences)
+  - table-based not yet supported
+
+### Polymorphism (Entity Inheritance)
+
+* External (non-generated) superclasses
+* Specified inheritance models
+  - single table
+  - joined
+  - table-per-class (not yet supported)
+
+
 
 
 ## Entity Relationships
