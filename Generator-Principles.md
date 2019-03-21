@@ -43,14 +43,6 @@ Tables with a primary key column are mapped as JPA `@Entity` classes. The illust
 ![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/entity-table.png)
 
 
-### Collection Table
-
-Tables _without a primary key_ that have a _single foreign key_ referring to an entity table are mapped as collection tables. The resulting mapping adds a collection-valued `@ElementCollection` field to the entity, and an `@Embeddable` class holding the collection table's ordinary columns.
-
-In the example below, `person` is mapped as entity, and `phonenumber` is mapped as embeddable. The arrow indicates the foreign key relation between the two tables, which is required for this kind of mapping.
-
-![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/collection-table.png)
-
 #### Customized Mapping in Gentity File
 
 
@@ -78,6 +70,18 @@ A table _only consisting of foreign key columns with exactly two foreign keys_, 
 The image below shows entity tables for persons and cards, where each person can drive multiple cars, and each car can be used by multiple persons (classic many-to-many). The `person_car` table is the `@JoinTable`. Out of the two foreign keys, the one with the leftmost foreign key column is mapped as the owning side of the relation.
 
 ![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/join-table.png)
+
+
+### Collection Table
+
+Tables _without a primary key_ that have a _foreign key_ referring to an entity table but _don't match the join table pattern_ are mapped as collection tables. 
+
+![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/collection-table.png)
+
+The resulting mapping adds a collection-valued `@ElementCollection` field to the entity. If the collection table has only one more column (beside the foreign key), it will be mapped as a collection of basic values (e.g. `List<String>`, `List<Integer>`). Otherwise an `@Embeddable` class holding the collection table's data columns is generated, and the collection will use it as element type.
+
+In the example below, `person` is mapped as entity, and `phonenumber` is mapped as embeddable. The arrow indicates the foreign key relation between the two tables, which is required for this kind of mapping.
+
 
 ### Primary Keys
 
