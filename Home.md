@@ -22,7 +22,7 @@ To generate entities, Gentity relies on two sources:
 
 The former forms the central source of truth for gentity when building the JPA entities. In most cases, the database model is sufficient for gentity to determine what to do. For instance, tables with a primary key are mapped as entities, tables without them become element collections or join tables.
  
-However, sometimes database models don't contain enough information to generate a mapping. For instance, if you model persons, teachers and studends, you'll want there mapped in an entity class hierarchy (both teachers and students inherit from person). One way to model this in a database is to use three separate tables with foreign keys relations. However, foreign key relations are also used for modelling element collections, so without more information, gentity cannot tell which one is desired. For these cases, the gentity file is used to override the default and specify what gentity is supposed to do (like specifying an inheritance hierarchy).
+However, sometimes database models don't contain enough information to generate the desired mapping. For instance, if you model persons, teachers and studends, you'll want them mapped in an entity class hierarchy (both teachers and students inherit from person). One way to model this in a database is to use three separate tables with foreign keys relations. However, foreign key relations are also used for modelling element collections, so without more information, gentity cannot tell which one is desired. For these cases, the gentity file is used to override the default and specify what gentity is supposed to do (like specifying an inheritance hierarchy).
 
 Before we go into too much detail, let's look at some examples to see how gentity actually generates code.
 
@@ -72,7 +72,7 @@ Entry e = Entry.build()
     .city("Redville")
     .build();
 
-String name = e.getFirstName("John");
+String name = e.getFirstName();
 e.setFirstName("Jane");
 ```
 
