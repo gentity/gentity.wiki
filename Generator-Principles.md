@@ -25,7 +25,7 @@ When gentity parses the database modeller file and after that the generator conf
 
 * Entity tables: JPA entity classes will be generated for these tables, mapping their structures. They carry the typical `@Entity` and `@Table` annotations.
 * Join tables: Tables that model a mapping table between to JPA entities, in JPA declared by the `@JoinTable` annotation. No classes are generated for these tables
-* Collection tables: They model elements of collections for a particular entity class. Note that a collection table can only be used with a single entity class. Gentity generates a `@Embeddable` class for each collection table; the referring entity will map it as a field with the `@CollectionTable` annotation.
+* Collection tables: They model elements of collections for a particular entity class. Note that a collection table can only be used with a single entity class. If a collection table has multiple data columns, gentity generates a `@Embeddable` class for the collection table, otherwise the element is mapped by a basic type. The referring entity will map the element collection as a field with the `@ElementCollection`/`@CollectionTable` annotations.
 * Excluded tables: Gentity will not do anything with these tables.
 
 Tables that do not fall into any of these three groups are in error, which causes the generation process to fail.
