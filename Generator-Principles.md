@@ -7,7 +7,7 @@ Gentity uses two sources for code generation:
 * A database modeller file (currently, DbSchema's *.dbs files are supported)
 * A gentity-native generator configuration file (*.genconfig).
 
-Database modeller files are centered around designing database schemata. To achieve their goal they deal with SQL structures like tables, columns, foreign keys, column types, etc. However, in general modeller files won't include information about these structures should be mapped to JPA entity classes. For example, there is no explicit way to define whether an entity relation is unidirectional or bidirectional, because in databases, all relations are unidirectional per se.
+Database modeller files are centered around designing database schemata. To achieve their goal they deal with SQL structures like tables, columns, foreign keys, column types, etc. However, in general modeller files won't include information about how these structures should be mapped to JPA entity classes. For example, there is no explicit way to define whether an entity relation is unidirectional or bidirectional, because in databases, all relations are unidirectional per se.
 
 To fill the gap, gentity utilizes its own generator configuration files. They allow fine grained control over how gentity translates tables into JPA entity classes, entity relations and embeddables. However, generator configuration files are _optional_: They can either be omitted completely, or only cover a subset of the tables present in the database modeller file. The aim is that users define their database schema in the database modeller, and only specify generation options in the generator configuration file that differ from the default.
 
