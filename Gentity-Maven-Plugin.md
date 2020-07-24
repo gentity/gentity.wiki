@@ -36,7 +36,7 @@ The plugin's `<configuration>` tag supports these sub-elements:
 |  Element |  Description | Required? | Default | 
 | --- | --- | --- | --- | 
 | `<inputDbsFile>`      | The database modeller file to generate JPA classes from | yes | - |
-| `<mappingConfigFile>` | The gentity file to use for customizing JPA class generation. See (The Gentity File)[The-Gentity-File] | no | - |
-| `targetPackageName`   | The target package for the generated classes, e.g. `com.acme` | no | the default (root) package |
+| `<mappingConfigFile>` | The gentity file to use for customizing JPA class generation. See [The Gentity File](The-Gentity-File) | no | - |
+| `<targetPackageName>`   | The target package for the generated classes, e.g. `com.acme` | no | the default (root) package |
 | `<outputFolder>`      | Folder where to write the classes to | no | `target/generated-sources/gentity` |
 
