@@ -10,7 +10,7 @@ Some features like enum fields or inheritance can only be enabled with a gentity
 # Getting started
 
 A gentity file is an XML description on how the generated entities should _differ_ from the default generation rules (see [Generator Principles](Generator-Prinziples)). To use it you'll have to create an 'empty' gentity file first:
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <mappingConfig
     xmlns='https://github.com/gentity/gentity/ns'
@@ -23,9 +23,9 @@ A gentity file is an XML description on how the generated entities should _diffe
 </mappingConfig>
 ```
 
-The declarations in the file above ensure that the file is recoginized by gentity and that your IDE can pick up it's syntax, so you'll have code completion when you edit it (e.g. [NetBeans](https://www.netbeans.org) supports this quite well). Make sure that the version number in the `schemaLocation` attribute's path is always up to date with your the gentity release you are using, so that you can use all of its features.
+The declarations in the file above ensure that the file is recoginized by gentity and that your IDE can pick up it's syntax, so you'll have code completion when you edit it (e.g. [NetBeans](https://www.netbeans.org) supports this quite well). Make sure that the version number in the `schemaLocation` attribute's path is always up to date with your the gentity release you are using, so that you can use all of its features. Note that in the examples below, we'll omit the attributes of `<mappingConfig>` for readability
 
-You'll also have to configure the gentity file in the Maven plugin's `<configuration>` section, as `<mappingConfigFile>`.
+You'll also have to configure the gentity file in the Maven plugin's `<configuration>` section using `<mappingConfigFile>`.
 
 After you configured the gentity file, build your project to see if it is using it. The Maven output of the gentity plugin should contain line saying something like `Gentity file: <your-gentity-file>`.
 
