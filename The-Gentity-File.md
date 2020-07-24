@@ -103,7 +103,7 @@ For a table `JOB` with a `STATE` column of `CHAR(12)`, we can map that column to
 ```xml
 <mappingConfig ...>
     <entityTable table='JOB'>
-        <field column='STATE' name='firstName' enumType='com.acme.JobState'/>
+        <field column='STATE' enumType='com.acme.JobState'/>
     </entityTable>
 </mappingConfig>	
 ```
