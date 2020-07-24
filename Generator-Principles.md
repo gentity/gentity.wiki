@@ -9,12 +9,14 @@ Gentity uses two sources for code generation:
 
 Database modeller files are centered around designing database schemata. To achieve their goal they deal with SQL structures like tables, columns, foreign keys, column types, etc. However, in general modeller files won't include information about how these structures should be mapped to JPA entity classes. For example, there is no explicit way to define whether an entity relation is unidirectional or bidirectional, because in databases, all relations are unidirectional per se.
 
-To fill the gap, gentity utilizes its own generator configuration files. They allow fine grained control over how gentity translates tables into JPA entity classes, entity relations and embeddables. However, generator configuration files are _optional_: They can either be omitted completely, or only cover a subset of the tables present in the database modeller file. The aim is that users define their database schema in the database modeller, and only specify generation options in the generator configuration file that differ from the default.
+To fill the gap, gentity utilizes its own generator configuration files (we call such a file a 'gentity file'). They allow fine grained control over how gentity translates tables into JPA entity classes, entity relations and embeddables. However, gentity files are _optional_: They can either be omitted completely, or only cover a subset of the tables present in the database modeller file. The aim is that users define their database schema in the database modeller, and only specify generation options in the generator configuration file that differ from the default.
+
+For a description of gentity files, see the section [The Gentity File](Gentity-File).
 
 
 # Data Model Generation
 
-This section describes the rules that apply, if nothing is defined in the generator configuration file for a particular database structure. They mainly guide how tables, foreign keys, etc. are translated into JPA entity classes. These rules can be overridden by declarations in the generator configuration files.
+This section describes the rules that apply, if nothing is defined in the gentity file for a particular database structure. They mainly guide how tables, foreign keys, etc. are translated into JPA entity classes. These rules can be overridden by declarations in the gentity file.
 
 Note that JPA has a feature called 'defaulting', which defines default naming conventions for database structures so that mapping annotations on JPA entities can be omitted. The generator defaults described here have nothing to do with JPA defaulting.
 
