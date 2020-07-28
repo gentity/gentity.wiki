@@ -5,11 +5,11 @@ Gentity is an entity class code generator. As such, it follows well defined rule
 Gentity uses two sources for code generation:
 
 * A database modeller file (currently, DbSchema's *.dbs files are supported)
-* A gentity-native generator configuration file (*.genconfig).
+* A gentity-native generator configuration file that we call a _gentity file_ (*.genconfig).
 
 Database modeller files are centered around designing database schemata. To achieve their goal they deal with SQL structures like tables, columns, foreign keys, column types, etc. However, in general modeller files won't include information about how these structures should be mapped to JPA entity classes. For example, there is no explicit way to define whether an entity relation is unidirectional or bidirectional, because in databases, all relations are unidirectional per se.
 
-To fill the gap, gentity utilizes its own generator configuration files (we call such a file a 'gentity file'). They allow fine grained control over how gentity translates tables into JPA entity classes, entity relations and embeddables. However, gentity files are _optional_: They can either be omitted completely, or only cover a subset of the tables present in the database modeller file. The aim is that users define their database schema in the database modeller, and only specify generation options in the generator configuration file that differ from the default.
+To fill the gap, gentity utilizes its own generator configuration files ('gentity file'). They allow fine grained control over how gentity translates tables into JPA entity classes, entity relations and embeddables. However, gentity files are _optional_: They can either be omitted completely, or only cover a subset of the tables present in the database modeller file. The aim is that users define their database schema in the database modeller, and only specify generation options in the generator configuration file that differ from the default.
 
 For a description of gentity files, see the section [The Gentity File](Gentity-File).
 
@@ -45,10 +45,6 @@ Tables with a primary key column are mapped as JPA `@Entity` classes. The illust
 ![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/entity-table.png)
 
 
-#### Customized Mapping in Gentity File
-
-
-
 ### Entity table relations mapped as one-to-many
 
 When an entity table contains a foreign keys that refers to another entity tables's primary key column(s), both mapped entities are connected via a `@OneToMany`/`@ManyToOne` relationship. The foreign key must be _non-unique_.  The entity table which is the child table (the one with the foreign key column) is mapped as the _owning side_ of the relationship.
@@ -57,6 +53,7 @@ The example below shows a company that has mutliple employees (persons).
 
 ![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/one-to-many.png)
 
+
 ### Entity table relations mapped as one-to-one
 
 Entity tables that match the other critera for a one-to-many relationship (see above) but have a `UNIQUE` contstraint on the child table's foreign key are mapped as `@OneToOne`. Like in the one-to-many relationship, the child entity table is mapped as the owning side.
@@ -64,6 +61,7 @@ Entity tables that match the other critera for a one-to-many relationship (see a
 In the example below, each person can only have one desk.
 
 ![entity table pattern](https://raw.githubusercontent.com/gentity/gentity/master/documentation/images/classification/one-to-one.png)
+
 
 ### Entity table relations mapped as many-to-many (join tables)
 
@@ -87,22 +85,14 @@ In the example below, `person` is mapped as entity, and `phonenumber` is mapped 
 
 ### Primary Keys
 
-* general
-* composite (see test0g)
-* generated 
-  - identity column/autoincrement
-  - sequences)
-  - table-based not yet supported
+Gentity maps primary keyes like ordinary columns, with the exception that they're annotated with `@Id`. They are customizable like any other field in the table. See [The Gentity File](Gentity-File) for details on how to customize generated fields. Gentity also supports composite primary keys; support for these is especially important when generating entity associations.
 
-### Polymorphism (Entity Inheritance)
+JPA supports generating primary key values via the `@GeneratedValue` annotation and supports the following alternatives:
+* identity column (somtimes also known as 'autoincrement')
+* sequences
+* table-based (not yet supported by Gentity)
 
-* External (non-generated) superclasses
-* Specified inheritance models
-  - single table
-  - joined
-  - table-per-class (not yet supported)
-
-
+Because generation options are mostly definied in the database model via identity columns ('autoincrement') or sequences, Gentity will read these and generate respective mappings for the primary key columns. Table-based generators cannot be read from the database model easily and therefore are currently unsupported. We may add support in the future through customization.
 
 
 ## Entity Relationships
@@ -113,6 +103,6 @@ Like tables, JPA entities can have relations to one another. But while table rel
 
 Two entities, each backed by a database table, can either have a direct relation (`@ManyToOne`/`@OneToMany`, `@OneToOne`) via a foreign key column, or an indirect relation via a join table (`@ManyToMany`).
 
-JPA entity relations are defined to have an _owning side_ and a _inverse side_ (also called _non-owning side_). Gentity will ways generate code for the owning side in the respective entity class (a field refering to the non-owning side's entity). If the relation is bidirectional, gentity will also generate a field for the inverse side.
+JPA entity relations are defined to have an _owning side_ and a _inverse side_ (also called _non-owning side_). Gentity will always generate code for the owning side in the respective entity class (a field refering to the non-owning side's entity). If the relation is bidirectional, gentity will also generate a field for the inverse side.
 
-If not declared otherwise, entity relations generated by gentity are by default unidirectional. The owning and inverse sides are quite clear for direct relations (one-to-one or many-to-one) - they are derived directly from the table relation (the child table becomes the owning side). For many-to-many relations, the owning side is defined by the first foreign key in the join table, as listed in the database modeller file, unless declared otherwise in the generator configuration file.
+If not declared otherwise, entity relations generated by gentity are unidirectional by default. The owning and inverse sides are quite clear for direct relations (one-to-one or many-to-one) - they are derived directly from the table relation (the child table becomes the owning side). For many-to-many relations, the owning side is defined by the first foreign key in the join table, as listed in the database modeller file, unless declared otherwise in the generator configuration file.
