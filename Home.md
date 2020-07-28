@@ -132,3 +132,8 @@ public class PhoneNumber implements Serializable
     // ... accessors and builder not shown here
 }
 ```
+
+
+# Further Reading
+
+For further and more in-depth coverage on how to use gentity, checkout the rest of the documentation. You can reach it in the navigation box on the top of the page.
