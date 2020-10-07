@@ -155,7 +155,7 @@ For both cases, to customize the way gentity handles collection elements, use th
 
 ## excluding whole tables or selected columns
 
-For some tables, it may be not desirable to generate entities from. In other cases, we may want gentity to ignore certain columns.
+For some tables, it may be not desirable to generate entities from them. In other cases, we may want gentity to ignore certain columns.
 
 To achieve this, the gentity file allows those tables and columns to be declared in an `<exclude>` element:
 
@@ -164,14 +164,14 @@ To achieve this, the gentity file allows those tables and columns to be declared
     <!-- exclude the whole `SCHEMA_VERSION` table -->
     <exclude table='SCHEMA_VERSION'/>
 
-    <!-- exclude only the column `METATDATA_LINK` in the `COMPANY` table
+    <!-- exclude only the column `METATDATA_LINK` in the `COMPANY` table -->
     <exclude table='COMPANY' column='METADATA_LINK'/>
 </mappingConfig>	
 ```
 
 ## Entity Associations
 
-Entity associations in JPA are can be one-to-many, many-to-many or one-to-one. To customize these, they need to be referenced first. Because gentity files are centered on the database model's table, associations are also specified on their respective tables.
+Entity associations in JPA are can be one-to-many, many-to-many or one-to-one. To customize these, they need to be referenced first.
 
 ### One-To-One and One-To-Many
 One-to-one and One-To-Many associations are specfied on the `<entityTable>` element that represents the child table. Note that the `foreignKey` attribute identifies the association:
@@ -190,7 +190,7 @@ Again, the structure above does not yet customize the respective associations, b
 
 ### Many-To-Many (a.k.a. join tables)
 
-Beacuse a many-to-many association requires a join table and gentity focuses on the database model, this kind of association is specified top-level as a `<joinTable>` element, like this:
+Beacuse a many-to-many association requires its own table (a join table), this kind of association is specified top-level and not within an `<entityTable`> declaration. To explicitely define a join table use a `<joinTable>` element, like this:
 
 ```xml
 <mappingConfig ...>
@@ -226,7 +226,7 @@ To set the directionality of an association, it needs to be specified. The `<one
 </mappingConfig>
 ```
 
-On join tables, the `unidirectional` attribute specfies directionality (`false` in this case meand bidirectional):
+On join tables, the `unidirectional` attribute specifies directionality (`false` in this case means bidirectional):
 
 ```xml
 <mappingConfig ...>
@@ -246,7 +246,7 @@ Entity class hierarchies are specified inside an `<entityTable>` element. Becaus
 
 ### SINGLE inheritance strategy
 
-Like its name indicates, the `SINGLE` inheritance strategy stores all data in one table. So to derive an entity class hierarchy from a single table, we need to specify that class hierarchy. Because JPA requires a discrimiator column on the table and a value for each entitiy, we need to specify these in our declaration. 
+Like its name indicates, the `SINGLE` inheritance strategy stores all data in one table. So to derive an entity class hierarchy from a single table, we need to specify that class hierarchy. To know the exact entity type stored in a table row, a special column holds a type tag called a _discriminator_. Besides the discrimator values for the root and each of the subclasses, we also need to specify the name of the _discriminator column_.
 
 ```xml
 <mappingConfig ...>
@@ -264,7 +264,7 @@ Like its name indicates, the `SINGLE` inheritance strategy stores all data in on
 <mappingConfig ...>
 ```
 
-The `<rootEntity>` element specifies the discrimiator column for the table and the discriminator value for the root entity (in our case `Lifeform`). The `<entity>` elements describe the actual entity hierarchy, each with a discrimiator value and a name for the entity class.
+The `<rootEntity>` element specifies the discriminator column for the table and the discriminator value for the root entity (in our case `Lifeform`). The `<entity>` elements describe the actual entity hierarchy, each with a discrimiator value and a name for the entity class.
 
 So far, we've only defined the hierarchy. However, because all the data is stored in one table, it is not clear yet which field belongs to which class in the hierarchy. By default, gentity places all fields into the hierarchy root that are not specified explicitely. So in the example above, `Insect` and `Mammal` have no fields at all!
 
@@ -274,24 +274,22 @@ To assign fields to subclasses, we need to reference them from there using the `
     <entityTable table='LIFEFORM'>
         <singleTableHierarchy>
             <rootEntity discriminatorColumn='KIND' discriminator='LF'/>
-            <entity name='Lifeform' discriminator='LF'>
-                <entity name='Insect' discriminator='IN'>
-                    <field column='STINGY'/>
-                </entity>
-                <entity name='Mammal' discriminator='MA'>
-                    <field column='FURRY'/>
-                </entity>
+            <entity name='Insect' discriminator='IN'>
+                <field column='STINGY'/>
+            </entity>
+            <entity name='Mammal' discriminator='MA'>
+                <field column='FURRY'/>
             </entity>
         </singleTableHierarchy>
     </entityTable>
 ```
 
-Also note that fields can be customized like in an ordinary `<entityTable>` declaration, which of course also includes the root entity of the hierarchy.
+Also note that fields can be customized like in an ordinary `<entityTable>` declaration, which of course also includes the root entity of the hierarchy. `<entity>` elements can be nested to create deep class hierarchies.
 
 
 ### JOINED inheritance strategy
 
-The `JOINED` strategy stores all common fields in a root table, and additional, subclass-specific fiels in subtables that it then joins together on retrieval. The corresponding table structure uses foreign keys in subclass tables that refer to the superclass' tables. However, to gentity that table pattern is indistinguishable from the one recoginizing collection tables.
+The `JOINED` strategy stores all common fields in a root table, and additional, subclass-specific fields in subtables that it joins together when loading an entity. The corresponding table structure uses foreign keys in subclass tables that refer to the superclass' table. However, by default, gentity derives collection tables from a structure like this, so we need to specify it explicitely.
 
 Like `SINGLE`, the `JOINED` strategy also requires discriminator definitions on the `<rootEntity>` and subentity definitions. 
 
@@ -311,16 +309,18 @@ Subclasses are modelled using the `<entityTable>` elements, which behave like th
 </mappingConfig>
 ```
 
-In contrast to the `SINGLE` strategy, in `JOINED` we don't need to assign fields to subclass entities, simply because they are already derived from the entity table.
+In contrast to the `SINGLE` strategy, in `JOINED` we don't need to assign fields to subclass entities, simply because they are already derived from the entity table. But like in `SINGLE`, `<entityTable>` elements can be nested to create deep entity hierarchies.
 
 
 ## using @IdClass in generated entities
 
-JPA allows to use special types for primary keys, most useful when covering composite primary keys. The class to use is specfied in the `idClass` attribute of `<entityTable>`:
+JPA allows to use special types for primary keys, most useful when covering composite primary keys. To specify such a class, use the `idClass` attribute of `<entityTable>`:
 
 ```xml
 <mappingConfig ...>
+
     <entityTable table='PERSON' idClass='com.acme.PersonId'>
+
 </mappingConfig>	
 ```
 
