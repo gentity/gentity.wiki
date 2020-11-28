@@ -94,19 +94,6 @@ JPA supports generating primary key values via the `@GeneratedValue` annotation 
 
 Because generation options are mostly definied in the database model via identity columns ('autoincrement') or sequences, Gentity will read these and generate respective mappings for the primary key columns. Table-based generators cannot be read from the database model easily and therefore are currently unsupported. We may add support in the future through customization.
 
-### Entity Equality (`equals()` and `hashCode()`)
-
-`java.lang.Object` defines the `equals()` and `hashCode()` methods. Objects used as elements in collections must implement these correctly. Especially hash based collections like `java.util.HashSet` depend on a correct implementations. For simple cases, the default implementation in `Object` may be enough, but for the general case a correct implementation taylored to the concrete class is necessary. 
-
-JPA entities have special semantics as far as equality and hash code calculation are concerned: Two objects with the same primary key are considered equal, even though their other fields may differ. For hash code calculation this is similar: Objects with the same primary key must yield the same hash code. 
-
-The first conclusion one could come to is to implement `equals()` and `hashCode()` via the primary key fields. This will work if the primay key value is available from the very beginning when the object is constructed. However, database generated primary key values are only available _after_ a new entity was written to the database. When such an entity is added to a collection before that, if effectively breaks the contract of most collections (especially hash based ones wich depend on `hashCode()` to always return the same hash code while the object is an element of the collection). Therefore, such entities can only be added to a collection after they were written to the database. 
-
-To mitigate the generated primary key availability problem outlined above, so-called `business keys` can be used. A business key consists of one or more fields that exist _besides_ the primary key that also allow to uniquely identify the instance. Such fields don't always exist for an entity. Even though business key fields could be used as primary key fields, generated primary keys are used instead because of performance considerations (a generated single integer field performs much better as primary key field than a composite primary key consting of multiple business key fields). While business key fields may be considered a bad choice for the use of a primary key field, such fields are a great for implementing `equals()` and `hashCode()`, because they
-* are known when a new entity instance is constructed
-* don't change over the lifetime of the instance (constant)
-* are unique (of course)
-
 
 ## Entity Relationships
 
