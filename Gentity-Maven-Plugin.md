@@ -18,7 +18,7 @@ To add the plugin to your Maven project, use a `<plugin>` element. You'll also n
                             <goal>generate</goal>
                         </goals>
                         <configuration>
-                            <inputDbsFile>test.mwb</inputDbsFile>
+                            <inputFile>test.mwb</inputFile>
                             <mappingConfigFile>test.gentity</mappingConfigFile>
                             <targetPackage>com.acme</targetPackage>
                         </configuration>
