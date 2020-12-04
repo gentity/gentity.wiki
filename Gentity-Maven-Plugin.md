@@ -11,7 +11,7 @@ To add the plugin to your Maven project, use a `<plugin>` element. You'll also n
             <plugin>
                 <groupId>com.github.gentity</groupId>
                 <artifactId>gentity-maven-plugin</artifactId>
-                <version>0.20</version> <!-- replace with up-to-date Gentity version -->
+                <version>0.21</version> <!-- replace with up-to-date Gentity version -->
                 <executions>
                     <execution>
                         <goals>
