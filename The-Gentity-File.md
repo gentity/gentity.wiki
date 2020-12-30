@@ -9,7 +9,7 @@ Some features like enum fields or inheritance can only be enabled with a gentity
 
 # Getting started
 
-A gentity file is an XML description on how the generated entities should _differ_ from the default generation rules (see [Generator Principles](Generator-Prinziples)). To use it you'll have to create an 'empty' gentity file first:
+A gentity file is an XML description on how the generated entities should _differ_ from the default generation rules (see [Generator Principles](Generator-Prinziples)). To use it you'll have to create an 'empty' gentity file first. Call it anything you like, but make sure it ends in `.xml` so you IDE will be able to recognize it as an XML file:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <mappingConfig
@@ -23,9 +23,31 @@ A gentity file is an XML description on how the generated entities should _diffe
 </mappingConfig>
 ```
 
-The declarations in the file above ensure that the file is recoginized by gentity and that your IDE can pick up it's syntax, so you'll have code completion when you edit it (e.g. [NetBeans](https://www.netbeans.org) supports this quite well). Make sure that the version number in the `schemaLocation` attribute's path is always up to date with the gentity release you are using, so that you can use all of its features. Note that in the examples below, we'll omit the attributes of `<mappingConfig>` for readability.
+The declarations in the file above ensure that the file is recognized by gentity and that your IDE can pick up it's syntax, so you'll have code completion when you edit it (e.g. [NetBeans](https://www.netbeans.org) supports this quite well). Some IDEs may require additional steps to enable code completion (in IntelliJ IDEA you need to right-click on the link to the XSD file in `schemaLocation` and choose 'Download external resource'). Make sure that the version number in the `schemaLocation` attribute's path is always up to date with the gentity release you are using, so that you can use all of its features. Note that in the examples below, we'll omit the attributes of `<mappingConfig>` for readability.
 
-You'll also have to configure the gentity file in the Maven plugin's `<configuration>` section using `<mappingConfigFile>`.
+You'll also have to configure gentity to use the file in the Maven plugin's `<configuration>` section using `<mappingConfigFile>`.
+
+```xml
+<plugin>
+    <groupId>com.github.gentity</groupId>
+    <artifactId>gentity-maven-plugin</artifactId>
+    <version>0.25</version>  <!-- replace with newest release version -->
+    <executions>
+        <execution>
+            <goals>
+                <goal>generate</goal>
+            </goals>
+            <configuration>
+                <inputDbsFile>my-db-model.dbs</inputDbsFile>
+
+                <!-- use this gentity file for customizing the mapping -->
+                <mappingConfigFile>src/main/resources/my-db-model.xml</mappingConfigFile>
+
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+```
 
 After you configured the gentity file, build your project to see if it is using it. The Maven output of the gentity plugin should contain a line saying something like `Gentity file: <your-gentity-file>`.
 
