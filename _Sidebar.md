@@ -2,3 +2,4 @@
 * [Gentity Maven Plugin](Gentity-Maven-Plugin)
 * [Generator Principles](Generator-Principles)
 * [Customization](The-Gentity-File)
+* [Release Notes](Release-Notes)
