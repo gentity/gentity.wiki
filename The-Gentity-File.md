@@ -173,24 +173,6 @@ For both cases, to customize the way gentity handles collection elements, use th
 </mappingConfig>
 ```
 
-# Advanced customization topics
-
-## excluding whole tables or selected columns
-
-For some tables, it may be not desirable to generate entities from them. In other cases, we may want gentity to ignore certain columns.
-
-To achieve this, the gentity file allows those tables and columns to be declared in an `<exclude>` element:
-
-```xml
-<mappingConfig ...>
-    <!-- exclude the whole `SCHEMA_VERSION` table -->
-    <exclude table='SCHEMA_VERSION'/>
-
-    <!-- exclude only the column `METATDATA_LINK` in the `COMPANY` table -->
-    <exclude table='COMPANY' column='METADATA_LINK'/>
-</mappingConfig>	
-```
-
 ## Entity Associations
 
 Entity associations in JPA are can be one-to-many, many-to-many or one-to-one. To customize these, they need to be referenced first.
@@ -253,6 +235,61 @@ On join tables, the `unidirectional` attribute specifies directionality (`false`
 ```xml
 <mappingConfig ...>
     <joinTable table='TRADE_RELATIONS' unidirectional='false'/>
+</mappingConfig>	
+```
+
+### Cascade
+
+The JPA `@ManyToOne`, `@ManyToMany`, `@OneToMany` and `@OneToOne` annotations have a `cascade` attribute that specify which operations to pass down ('cascade') to entities on the other side of the relationship (and possibly down to targets of _their_ relationships).
+
+The cascade setting is not part of the database model, so by default, gentity cannot read it from there. However you can set the `CascadeType` to use by customizing the relationship tables:
+
+* In an `<entityTable/>`, in the `<manyToOne/>` and `<oneToOne/>` customize the respective associations (see section above). These elements have two attributes that control cascading:
+  * The `cascade` attribute sets cascading operations performed on the _owning side_ of the relation (the entity represented by the surrounding `<entityTable/>`.
+  * The `cascadeInverse` attribute controls cascading operations performed on the _inverse side_ of the relation (the entity we're pointing to).
+* In a `<joinTable/>`, the `<ownerRelation/>` and `<inverseRelation/>` child elements have a `cascade` attribute. Depending on which relation element that attribute is set, the _owning_ or the _inverse_ side of the relation is controlled.
+
+The values set on the `cascade` and `cascadeInverse` attributes correspond to the variants of the `javax.persistence.CascadeType` enum:
+* `ALL`
+* `PERSIST`
+* `MERGE`
+* `REMOVE`
+* `REFRESH`
+* `DETACH`
+
+Just like the JPA annotation attributes, attributes allow in the customization file allow for lists of multiple cascade control values. These elements in these lists are separated by whitespace.
+
+For example, to cascade persist operations on the owner-side entities of a many-to-many relation, it would be customized like this:
+```
+	<joinTable table="BOOK_AUTHOR">
+		<ownerRelation foreignKey="FK_BOOKS_AUTHORS_AUTHOR" cascade="PERSIST"/>
+		<inverseRelation foreignKey="FK_BOOKS_AUTHORS_BOOK"/>
+	</joinTable>
+```
+
+To cascade persist and delete operations on the inverse side of a many-to-one relation (typically used for trees that want to persist top-down from parent to child data structures) the customization would look like this:
+```
+	<entityTable table="CHILD">
+		<manyToOne bidirectional="false" foreignKey="FK_CHILD_PARENT" cascadeInverse="PERSIST DELETE"/>
+	</entityTable>
+```
+
+
+# Advanced customization topics
+
+## excluding whole tables or selected columns
+
+For some tables, it may be not desirable to generate entities from them. In other cases, we may want gentity to ignore certain columns.
+
+To achieve this, the gentity file allows those tables and columns to be declared in an `<exclude>` element:
+
+```xml
+<mappingConfig ...>
+    <!-- exclude the whole `SCHEMA_VERSION` table -->
+    <exclude table='SCHEMA_VERSION'/>
+
+    <!-- exclude only the column `METATDATA_LINK` in the `COMPANY` table -->
+    <exclude table='COMPANY' column='METADATA_LINK'/>
 </mappingConfig>	
 ```
 
