@@ -270,7 +270,7 @@ For example, to cascade persist operations on the owner-side entities of a many-
 To cascade persist and delete operations on the inverse side of a many-to-one relation (typically used for trees that want to persist top-down from parent to child data structures) the customization would look like this:
 ```
 	<entityTable table="CHILD">
-		<manyToOne bidirectional="false" foreignKey="FK_CHILD_PARENT" cascadeInverse="PERSIST DELETE"/>
+		<manyToOne bidirectional="false" foreignKey="FK_CHILD_PARENT" cascadeInverse="PERSIST REMOVE"/>
 	</entityTable>
 ```
 
