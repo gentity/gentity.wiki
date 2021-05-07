@@ -339,11 +339,22 @@ To assign fields to subclasses, we need to reference them from there using the `
             <entity name='Mammal' discriminator='MA'>
                 <field column='FURRY'/>
             </entity>
+            <entity name='Plant' discriminator='PL'/>
         </singleTableHierarchy>
     </entityTable>
 ```
 
 Also note that fields can be customized like in an ordinary `<entityTable>` declaration, which of course also includes the root entity of the hierarchy. `<entity>` elements can be nested to create deep class hierarchies.
+
+Foreign keys that target entity tables with a `<singleTableHierarchy>` will by default have the root type as the target type. In our example, the target entity type of such an association (`@ManyToOne` or `@OneToOne`) will be the `Lifeform` entity. However, an entity generated from the `VEGAN` table will only ever want to be associated with a `Plant` entity. To achieve this, we need to narrow down the target type of the association to `Plant` with a customization that looks like this:
+
+```xml
+    <entityTable table='VEGAN'>
+        <manyToOne foreign_key='fk_vegan_lifeform' inverseEntity='Plant'/>
+    </entityTable>
+```
+
+The `inverseEntity` attribute is available in `<manyToOne>` and `<manyToMany>`
 
 
 ### JOINED inheritance strategy
@@ -369,7 +380,6 @@ Subclasses are modelled using the `<entityTable>` elements, which behave like th
 ```
 
 In contrast to the `SINGLE` strategy, in `JOINED` we don't need to assign fields to subclass entities, simply because they are already derived from the entity table. But like in `SINGLE`, `<entityTable>` elements can be nested to create deep entity hierarchies.
-
 
 ## using @IdClass in generated entities
 
